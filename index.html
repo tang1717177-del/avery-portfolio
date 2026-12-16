@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>唐雪情 Avery · 个人作品集｜AI 产品运营 / 海外社媒运营 / 跨境电商运营</title>
+<meta name="description" content="唐雪情（Avery，2027 届）的交互式作品集：AI 产品运营 / 海外社媒运营 / 跨境电商运营。点击像素星球，进入星球里的像素农场群岛。">
+<meta property="og:title" content="唐雪情 Avery · 个人作品集">
+<meta property="og:description" content="AI 产品运营 / 海外社媒运营 / 跨境电商运营。220 题上线产品、30+ 条内容、1500 人社群的真实实践。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2335364F'/%3E%3Crect x='7' y='2' width='2' height='12' fill='%23E8E5F0'/%3E%3Crect x='2' y='7' width='12' height='2' fill='%23C8BDD9'/%3E%3C/svg%3E">
+<style>
+/* ===== 配色：星渝色色卡 + 农场绿 / 木色 / 灯火暖黄小面积点缀，避免粉色主导 ===== */
+:root{
+  --bg:#35364F;--bg-deep:#292A42;--mist:#777C9F;--lav:#A6A8C4;
+  --moon:#E8E5F0;--lilac:#C8BDD9;--dust:#B8C3D4;
+  --grass:#5E8C61;--grass-d:#3E6347;--wood:#8A6544;--wood-d:#5F4330;
+  --parch:#EFE6D0;--amber:#E8B45A;--ink:#33334E;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,sans-serif;
+  background:linear-gradient(180deg,#3B3C5A 0%,var(--bg) 48%,var(--bg-deep) 100%);
+  color:var(--moon);overflow-x:hidden;min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+canvas{image-rendering:pixelated;display:block}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.hidden{display:none!important}
+
+/* ===== 背景像素星空（JS 在 canvas 上逐像素绘制） ===== */
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+
+/* ===== 首页布局：左概述 / 右星球宇宙（电脑版优先） ===== */
+.wrap{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:22px 44px 0;
+  display:grid;grid-template-columns:42% 58%;gap:8px;height:calc(100vh - 148px);min-height:540px}
+.eyebrow{letter-spacing:.18em;font-size:13px;color:var(--dust);font-weight:600}
+.eyebrow .spark{float:right;color:var(--lilac);letter-spacing:.4em}
+.left{display:flex;flex-direction:column;padding-top:26px;min-width:0}
+h1{font-size:clamp(40px,4.2vw,60px);line-height:1.18;font-weight:900;margin:18px 0 16px}
+h1 .l2{color:var(--lilac)}
+.roles{font-size:clamp(19px,1.7vw,25px);font-weight:700;word-break:keep-all}
+.tagline{font-size:clamp(22px,2.2vw,30px);font-weight:900;line-height:1.4;margin:0 0 8px;color:var(--lilac)}
+.sub{color:var(--dust);font-size:17px;margin-top:12px}
+.who{margin-top:20px;font-size:15px}.who b{color:var(--amber)}
+.cta{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{border:3px solid #2A1E15;box-shadow:0 5px 0 #2A1E15;padding:13px 24px;
+  font-size:16px;font-weight:800;text-decoration:none;display:inline-block;background:none}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #2A1E15}
+.btn-main{background:var(--amber);color:#4A3319}
+.btn-ghost{background:var(--parch);color:var(--ink)}
+.explore{margin-top:auto;padding:14px 0 10px;letter-spacing:.14em;font-size:13px;color:var(--dust);font-weight:700}
+.hint{color:var(--lav);font-size:13.5px;margin-top:14px}
+.topnav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:16px;font-size:14px;font-weight:700}
+.topnav a{color:var(--dust);text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent}
+.topnav a:hover,.topnav a:focus-visible{color:var(--parch);border-bottom-color:var(--amber)}
+h1.name{font-size:clamp(42px,4.4vw,64px);letter-spacing:.02em;margin:18px 0 14px}
+h1.name .en-name{font-size:.42em;color:var(--lilac);font-weight:800;letter-spacing:.14em;margin-left:8px;vertical-align:middle}
+.focus-bar{margin-top:16px;background:rgba(232,180,90,.16);border:2px solid var(--amber);
+  color:var(--parch);padding:10px 14px;font-size:14px;max-width:560px}
+
+/* ===== 右侧星球宇宙：错落散布，三颗大带星环突出、三颗小在后 ===== */
+/* .stage 只负责占位；.stage-inner 是固定 760×720 的设计画布，
+   由 JS 按可用空间整体等比缩放，保证任何屏幕宽度下都保持同一套错落构图，不变成竖排 */
+.stage{position:relative;height:100%;min-height:520px;min-width:0;max-width:100%;display:flex;align-items:center;justify-content:center;overflow:visible}
+.stage-inner{position:relative;flex:none;width:760px;height:720px}
+.orbits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.planet{position:absolute;transform:translate(-50%,-50%);background:none;border:none;color:var(--moon);text-align:center;
+  transition:filter .25s ease,transform .55s cubic-bezier(.3,.7,.2,1);padding:0;width:max-content}
+.planet:hover,.planet:focus-visible{filter:brightness(1.14)}
+.planet canvas{margin:0 auto;filter:drop-shadow(0 14px 18px rgba(10,10,30,.45))}
+/* 配色层次：大星球带柔和光晕，小星球压暗降饱和；星球绘制与点击放大效果保持不变 */
+.planet.large canvas{filter:drop-shadow(0 0 18px rgba(200,189,217,.38)) drop-shadow(0 14px 18px rgba(10,10,30,.5))}
+.planet[data-id="ai"] canvas{filter:drop-shadow(0 0 24px rgba(159,232,212,.55)) drop-shadow(0 14px 18px rgba(10,10,30,.5))}
+.planet.small canvas{filter:saturate(.78) brightness(.9) drop-shadow(0 10px 14px rgba(10,10,30,.45))}
+.planet .sign{display:inline-block;margin-top:-6px;background:linear-gradient(180deg,#7A5A3C,#5F4330);
+  border:3px solid #3E2C20;box-shadow:0 4px 0 #2A1E15,inset 0 0 0 2px rgba(239,230,208,.22);
+  color:var(--parch);font-weight:800;padding:5px 14px;font-size:15px;letter-spacing:.04em;position:relative;z-index:3}
+.planet small{display:block;color:var(--dust);font-size:11px;margin-top:4px;letter-spacing:.12em}
+.planet.small .sign{font-size:13px;padding:4px 10px}
+.planet.focused .sign{background:linear-gradient(180deg,#A97A35,#7A5A24);border-color:var(--amber)}
+.planet.entering{filter:brightness(1.4);z-index:20!important}
+/* 点击后星球放大并提亮，随后由详情页的圆形虹膜展开接住，形成“进入星球”的感觉 */
+.planet.zooming{transform:translate(-50%,-50%) scale(2.2);filter:brightness(1.45) saturate(1.1);z-index:35!important}
+.planet.zooming .float{animation:none}
+.planet.zooming .sign,.planet.zooming small{opacity:0;transition:opacity .18s ease}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.float{animation:floaty 5.5s ease-in-out infinite}
+.float.d1{animation-delay:-1.4s}.float.d2{animation-delay:-2.8s}
+.float.d3{animation-delay:-.7s}.float.d4{animation-delay:-3.6s}.float.d5{animation-delay:-2.1s}
+
+/* 列表导航兜底 */
+.list-nav{position:relative;z-index:2;max-width:1440px;margin:2px auto 0;padding:0 44px;
+  display:flex;gap:10px;flex-wrap:wrap}
+.list-nav button{background:rgba(232,229,240,.1);border:2px solid var(--mist);color:var(--moon);
+  padding:8px 16px;font-weight:700;font-size:14px}
+.list-nav button:hover{border-color:var(--amber);color:var(--parch)}
+
+/* ===== 页底像素农场风景带 ===== */
+.farm-strip{position:relative;z-index:1;margin-top:6px;line-height:0}
+.farm-strip canvas{width:100%;height:104px}
+
+/* ===== 详情页：星球内部的漂浮农场群岛 ===== */
+.detail{position:relative;z-index:1;max-width:1440px;margin:0 auto;padding:30px 56px 40px;min-height:100vh}
+.detail.iris{animation:irisIn .62s cubic-bezier(.3,0,.2,1) both}
+@keyframes irisIn{
+  from{clip-path:circle(0px at var(--ix,50%) var(--iy,50%))}
+  to{clip-path:circle(150vmax at var(--ix,50%) var(--iy,50%))}
+}
+.detail-head{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.back-btn{background:var(--parch);color:var(--ink);border:3px solid #2A1E15;box-shadow:0 5px 0 #2A1E15;
+  padding:11px 20px;font-weight:800;font-size:15px}
+.back-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #2A1E15}
+.detail-head h2{font-size:clamp(32px,3.4vw,48px);font-weight:900}
+.detail-head h2 .en{color:var(--lilac);font-size:.45em;letter-spacing:.16em;margin-left:12px}
+.detail-intro{color:var(--dust);font-size:16.5px;margin-top:12px;max-width:820px;line-height:1.7}
+.islands{margin-top:34px;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:26px;align-items:start}
+.island{background:none;border:none;color:var(--moon);text-align:center;padding:6px;
+  transition:transform .25s ease,filter .25s ease}
+.island:hover,.island:focus-visible{transform:translateY(-7px);filter:brightness(1.1)}
+.island canvas{width:100%;max-width:330px;margin:0 auto;filter:drop-shadow(0 16px 16px rgba(10,10,30,.4))}
+.island .sign{display:inline-block;margin-top:4px;background:linear-gradient(180deg,#7A5A3C,#5F4330);
+  border:3px solid #3E2C20;box-shadow:0 4px 0 #2A1E15,inset 0 0 0 2px rgba(239,230,208,.22);
+  color:var(--parch);font-weight:800;padding:6px 16px;font-size:16px}
+.island.selected .sign{background:linear-gradient(180deg,#A97A35,#7A5A24);border-color:var(--amber)}
+/* 岛屿详情卡：羊皮纸像素边框 */
+.island-card{margin-top:36px;background:#FFF9EC;color:var(--ink);border:4px solid #3E2C20;
+  box-shadow:0 8px 0 #2A1E15,inset 0 0 0 3px rgba(138,101,68,.35);padding:28px 32px;max-width:920px}
+.island-card h3{font-size:26px;font-weight:900;margin-bottom:10px}
+.island-card p{line-height:1.8;font-size:16px}
+.island-card ul{margin:14px 0 0 20px;line-height:1.9;font-size:15.5px}
+.island-card a{color:#7A4E16;font-weight:800}
+.island-card h3.card-sub{margin-top:22px;font-size:20px}
+/* 作品/截图轮播：完整显示原图比例，不裁剪 */
+.carousel{margin-top:18px;position:relative}
+.carousel-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 36px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.carousel-track::-webkit-scrollbar{display:none}
+.carousel-card{flex:0 0 clamp(200px,55vw,270px);scroll-snap-align:center;background:#FFFDF4;border:3px solid #3E2C20;box-shadow:0 6px 0 #2A1E15;padding:8px 8px 10px;display:flex;flex-direction:column;align-items:center}
+.carousel-card .shot{height:310px;width:100%;display:flex;align-items:center;justify-content:center;background:#F3ECDD;border:2px solid #D8C7A8;overflow:hidden}
+.carousel-card .shot img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+.carousel-card figcaption{font-size:13px;font-weight:700;color:#5F4330;margin-top:9px;text-align:center;line-height:1.45}
+.carousel-btn{position:absolute;top:40%;z-index:3;width:40px;height:40px;border:3px solid #2A1E15;background:var(--amber);color:#4A3319;font-size:22px;font-weight:900;box-shadow:0 4px 0 #2A1E15;line-height:1}
+.carousel-btn.prev{left:-4px}.carousel-btn.next{right:-4px}
+.carousel-dots{display:flex;gap:7px;justify-content:center;margin-top:2px;flex-wrap:wrap}
+.carousel-dots i{width:9px;height:9px;background:#C9B18C;display:block}
+.carousel-dots i.on{background:#7A4E16;transform:scale(1.25)}
+/* 项目过程：问题 → 动作 → 结果 */
+.story{margin-top:16px;display:grid;gap:10px}
+.story-step{background:#FFFDF4;border:2px solid #D8C7A8;border-left:6px solid var(--amber);padding:11px 13px;color:#33334E}
+.story-step h4{font-size:15px;font-weight:900;color:#7A4E16;margin-bottom:4px;line-height:1.4}
+.story-step p{font-size:14px;line-height:1.72}
+/* 数据小卡 */
+.data-card{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.data-card div{background:#FFFDF4;border:3px solid #3E2C20;padding:12px 8px;text-align:center;color:#33334E}
+.data-card b{display:block;font-size:21px;color:#7A4E16;line-height:1.2}
+.data-card span{font-size:12px;color:#6B5B45}
+/* AI 工具悬浮徽章 */
+.tool-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.tool-chip{display:inline-flex;align-items:center;gap:7px;background:#FFFDF4;border:3px solid #3E2C20;box-shadow:0 4px 0 #2A1E15;padding:6px 11px 6px 8px;color:#33334E;font-weight:900;font-size:13px;animation:toolBob 5.8s ease-in-out infinite}
+.tool-chip:nth-child(2n){animation-delay:-1.3s}.tool-chip:nth-child(3n){animation-delay:-2.6s}.tool-chip:nth-child(4n){animation-delay:-3.8s}
+.tool-chip .ic{width:24px;height:24px;border-radius:50%;background:#ECE6F4;border:2px solid #33334E;display:grid;place-items:center;flex:none}
+.tool-chip .ic svg{width:14px;height:14px;fill:#33334E;display:block}
+.tool-chip .ic .mono{font-size:9px;font-weight:900;color:#33334E;letter-spacing:-.02em;line-height:1}
+@keyframes toolBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+/* 海外平台卡片 */
+.platform-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+.platform-card{background:#FFFDF4;border:3px solid #3E2C20;box-shadow:0 4px 0 #2A1E15;padding:12px 13px;color:#33334E}
+.platform-head{display:flex;align-items:center;gap:9px;font-size:16px;font-weight:900;margin-bottom:6px}
+.platform-head .picon{width:34px;height:34px;border-radius:8px;background:#ECE6F4;border:2px solid #33334E;display:grid;place-items:center;flex:none;animation:iconBob 5.2s ease-in-out infinite}
+.platform-card:nth-child(2n) .picon{animation-delay:-1.8s}
+.platform-card:nth-child(3n) .picon{animation-delay:-3.1s}
+.platform-head .picon svg{width:19px;height:19px;fill:#33334E;display:block}
+.platform-card p{font-size:13px;line-height:1.62;margin-top:3px}
+.platform-card b{color:#7A4E16;font-weight:800}
+@keyframes iconBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.copy-btn{margin-left:10px;background:#EFE6D0;color:var(--ink);border:2px solid #5F4330;padding:3px 10px;font-weight:700;font-size:13px}
+.copy-btn:hover,.copy-btn:focus-visible{background:#E8B45A}
+.contact-list{list-style:none!important;margin-left:0!important}
+.contact-list li{margin:10px 0}
+.contact-line{margin-top:26px;color:var(--dust);font-size:14.5px}
+
+/* ===== 30 秒快速了解弹层 ===== */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(24,24,44,.72);
+  display:flex;align-items:center;justify-content:center;padding:22px}
+.modal-card{background:var(--parch);color:var(--ink);border:4px solid #3E2C20;box-shadow:0 10px 0 #2A1E15;
+  max-width:680px;width:100%;padding:30px 34px;max-height:88vh;overflow:auto}
+.modal-card h3{font-size:25px;font-weight:900;margin-bottom:14px}
+.modal-card li{margin:0 0 10px 20px;line-height:1.75;font-size:15.5px}
+.modal-close{margin-top:16px}
+
+/* 星尘粒子层 */
+#burst{position:fixed;inset:0;z-index:60;pointer-events:none}
+#burst i{position:absolute;display:block}
+
+@media (prefers-reduced-motion:reduce){
+  .float{animation:none}
+  .planet,.island{transition:none}
+  .planet.zooming{transform:translate(-50%,-50%)}
+  .detail.iris{animation:none;clip-path:none}
+  .tool-chip,.platform-head .picon{animation:none}
+}
+/* 平板/小电脑：星球仍保持设计画布内的错落构图，只整体缩小 */
+@media (max-width:1240px){
+  .planet .sign{font-size:13px;padding:4px 10px;border-width:2px}
+  .planet.small .sign{font-size:12px;padding:3px 8px}
+  .planet small{display:none}
+}
+/* 单列布局：左侧介绍在上，星球画布在下；画布由 JS 等比缩放，
+   六颗星球的相对位置、三大三小的主次层级与桌面完全一致，不再变成竖排或两列网格 */
+@media (max-width:940px){
+  .wrap{grid-template-columns:1fr;padding:26px 22px 0;height:auto;min-height:0}
+  .left{padding-top:10px}
+  .stage{min-height:0;height:auto;margin-top:16px}
+  .list-nav,.detail{padding-left:22px;padding-right:22px}
+  .farm-strip canvas{height:120px}
+}
+@media (max-width:600px){
+  .wrap{padding-left:18px;padding-right:18px}
+  .roles{font-size:17px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+  .planet .sign{font-size:12px;padding:3px 7px}
+  .planet.small .sign{font-size:11px;padding:2px 6px}
+  .carousel-track{padding:6px 30px 14px}
+  .carousel-card .shot{height:280px}
+  .data-card{grid-template-columns:repeat(3,1fr);gap:7px}
+  .data-card b{font-size:16px}
+  .data-card span{font-size:11px}
+  .platform-grid{grid-template-columns:1fr}
+  .story-step{padding:10px 11px}
+  .story-step p{font-size:13.5px}
+}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- ================= 首页 ================= -->
+<main id="home">
+  <div class="wrap">
+    <section class="left" aria-label="个人概述">
+      <nav class="topnav" aria-label="主导航">
+        <a href="#/">首页</a>
+        <a href="#/" class="nav-planets">能力星球</a>
+        <a href="#/about">关于我</a>
+        <a href="#/contact">联系我</a>
+      </nav>
+      <p class="eyebrow">PERSONAL PORTFOLIO · 2026<span class="spark">✦ ✧</span></p>
+      <h1 class="name">唐雪情 <span class="en-name">Avery</span></h1>
+      <p class="tagline">做过内容，也做过产品。</p>
+      <p class="roles">AI 产品运营 / 海外社媒运营 / 跨境电商运营</p>
+      <p class="sub">3 个月内容运营实习，上线过 AI 互动产品，也跑通过三段校园生意。</p>
+      <p class="who">2027 届数字媒体技术本科 · 苏州工学院</p>
+      <p class="hint">点击任意一颗星球，星尘散开后进入星球里的农场群岛。</p>
+      <div class="cta">
+        <button class="btn btn-main" id="quickBtn" type="button">30 秒快速了解</button>
+      </div>
+      <div class="focus-bar hidden" id="focusBar" role="status"></div>
+      <p class="explore">EXPLORE MY WORKS ↓</p>
+    </section>
+    <!-- 右侧星球由 JS 按 PLANETS 配置生成 -->
+    <section class="stage" id="stage" aria-label="六颗能力星球">
+      <div class="stage-inner" id="stageInner">
+      <!-- 星尘轨道：错落的点状星轨穿梭于星球之间 -->
+      <svg class="orbits" viewBox="0 0 760 720" preserveAspectRatio="none" aria-hidden="true">
+        <defs><filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter></defs>
+        <path d="M40,470 C180,300 300,520 470,330 S700,120 740,60" fill="none" stroke="#C8BDD9" stroke-width="3" stroke-dasharray="1 14" stroke-linecap="round" opacity=".75"/>
+        <path d="M90,90 C260,210 430,60 610,210 S720,430 700,540" fill="none" stroke="#E8B45A" stroke-width="2.5" stroke-dasharray="1 12" stroke-linecap="round" opacity=".6"/>
+        <path d="M180,560 C330,430 520,560 680,400" fill="none" stroke="#9FE8D4" stroke-width="2.5" stroke-dasharray="1 13" stroke-linecap="round" opacity=".55"/>
+        <g fill="#E8E5F0"><path d="M210 250l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M560 150l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"/><path d="M430 470l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"/><path d="M660 330l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></g>
+      </svg>
+      </div>
+    </section>
+  </div>
+  <nav class="list-nav" id="listNav" aria-label="星球列表导航"></nav>
+  <!-- 页底像素农场风景带（JS 绘制） -->
+  <div class="farm-strip" aria-hidden="true"><canvas id="farm" width="720" height="95"></canvas></div>
+</main>
+
+<!-- ================= 详情页：星球内部群岛 ================= -->
+<section class="detail hidden" id="detail" aria-label="星球详情">
+  <nav class="topnav" aria-label="主导航">
+    <a href="#/">首页</a>
+    <a href="#/" class="nav-planets">能力星球</a>
+    <a href="#/about">关于我</a>
+    <a href="#/contact">联系我</a>
+  </nav>
+  <div class="detail-head">
+    <button class="back-btn" id="backBtn" type="button">← 返回宇宙</button>
+    <h2 id="detailTitle"></h2>
+  </div>
+  <p class="detail-intro" id="detailIntro"></p>
+  <div class="islands" id="islands"></div>
+  <article class="island-card" id="islandCard" aria-live="polite"></article>
+  <p class="contact-line"><a href="#/contact" style="color:var(--parch)">联系我</a> · 联系方式见联系页。</p>
+</section>
+
+<!-- ================= 关于我 ================= -->
+<section class="detail hidden" id="aboutView" aria-label="关于我">
+  <nav class="topnav" aria-label="主导航">
+    <a href="#/">首页</a>
+    <a href="#/" class="nav-planets">能力星球</a>
+    <a href="#/about">关于我</a>
+    <a href="#/contact">联系我</a>
+  </nav>
+  <div class="detail-head"><h2>关于我<span class="en">ABOUT</span></h2></div>
+  <article class="island-card about-card">
+    <h3>唐雪情 <span style="color:#7A4E16;font-size:.6em;letter-spacing:.08em">Avery</span></h3>
+    <p>2027 届数字媒体技术本科，苏州工学院。求职方向：AI 产品运营 / 海外社媒运营 / 跨境电商运营。</p>
+    <h3 class="card-sub">教育背景</h3>
+    <ul>
+      <li>苏州工学院 · 数字媒体技术（本科）· 2023.09–2027.06</li>
+      <li>GPA 4.2/5（专业排名前 3）；连续三年校一等奖学金、专业综测第一、三好学生、国家励志奖学金、省级大创项目。</li>
+      <li>主修课程：Web 前端技术、数据库、Python、JavaScript、平面设计（PS）、AE 数字动画技术、UI 创新技术。</li>
+    </ul>
+    <h3 class="card-sub">实习经历</h3>
+    <p><b>苏州某服饰有限公司 · 品牌内容运营实习 · 2026.07–2026.09</b></p>
+    <ul>
+      <li>围绕品牌年轻化与用户需求，参与小红书、抖音、视频号、公众号运营；通过竞品分析与用户偏好研究，策划面料科普、户外场景、穿搭分享、工厂探店等选题。</li>
+      <li>参与小红书账号冷启动与内容输出，累计发布 30+ 条内容，获得 31,000+ 曝光、700+ 互动；跟踪曝光、浏览、互动指标，基于数据复盘优化选题与内容形式。</li>
+      <li>使用 ChatGPT、Claude 等 AI 工具辅助竞品分析、选题策划、文案优化与视觉创意整理。</li>
+    </ul>
+    <h3 class="card-sub">校园商业实践</h3>
+    <ul>
+      <li><b>二次元周边交易运营（约 2 年）</b>：跟踪 IP、专辑与小卡行情，也做过演出代拍、卖 fo 等粉丝经济相关业务；多渠道比价选品并制定定价，负责上架、咨询回复与售后，累计成交约 50 单，盈利约 5000 元。</li>
+      <li><b>宿舍社群零售运营（约 1 年）</b>：运营 1500 人宿舍社群，围绕零食、泡面、甜品面包等高频需求选品采购，负责定价、订单汇总与配送交付。</li>
+      <li><b>校园配送合作项目（约 6 个月）</b>：与 5 家校外商家合作配送入校，负责商家沟通、订单汇总、配送协调与售后处理，约 100 单/天。</li>
+    </ul>
+    <h3 class="card-sub">专业技能</h3>
+    <ul>
+      <li>内容与视觉：Photoshop、AE、剪映、AI 辅助图像生成、AI 工具工作流与快速原型。</li>
+      <li>技术基础：Python、JavaScript、C++ / C#（基础）、Unity、UE5、数据库基础、GitHub Pages 项目部署、AI 辅助编程。</li>
+      <li>数据与办公：Excel、SQL 基础。</li>
+      <li>语言与平台：CET-6、英文内容读写；熟悉海外社交平台与内容生态。</li>
+    </ul>
+    <p style="margin-top:18px"><a href="#/contact">联系我 →</a></p>
+  </article>
+</section>
+
+<!-- ================= 联系我 ================= -->
+<section class="detail hidden" id="contactView" aria-label="联系我">
+  <nav class="topnav" aria-label="主导航">
+    <a href="#/">首页</a>
+    <a href="#/" class="nav-planets">能力星球</a>
+    <a href="#/about">关于我</a>
+    <a href="#/contact">联系我</a>
+  </nav>
+  <div class="detail-head"><h2>联系我<span class="en">CONTACT</span></h2></div>
+  <article class="island-card contact-card">
+    <p><b>求职方向：</b>AI 产品运营 / 海外社媒运营 / 跨境电商运营</p>
+    <p><b>所在城市：</b>苏州（可赴上海 / 杭州）</p>
+    <ul class="contact-list">
+      <li><b>邮箱：</b><a href="mailto:3197007378@qq.com">3197007378@qq.com</a>
+        <button class="copy-btn" id="copyEmail" type="button">复制邮箱</button></li>
+      <li><b>GitHub：</b><a href="https://github.com/tang1717177-del" target="_blank" rel="noopener">github.com/tang1717177-del ↗</a></li>
+    </ul>
+    <p id="copyStatus" role="status" aria-live="polite" style="margin-top:12px;font-weight:700"></p>
+  </article>
+</section>
+
+<!-- 30 秒快速了解 -->
+<div class="modal hidden" id="quickModal" role="dialog" aria-modal="true" aria-labelledby="quickTitle">
+  <div class="modal-card">
+    <h3 id="quickTitle">30 秒快速了解 唐雪情（Avery）</h3>
+    <ul>
+      <li><b>获客</b>：内容运营实习 3 个月，30+ 条内容、31,000+ 曝光、700+ 互动，覆盖小红书、抖音、公众号、视频号。</li>
+      <li><b>产品迭代</b>：主导推进并上线 220 题互动产品《渝知多少》，带已见题记忆和匿名统计漏斗；雅思学习空间自用迭代中。</li>
+      <li><b>转化</b>：校园商业跑通选品、定价、获客、履约、售后，周边交易（含演出代拍、卖 fo 等粉丝经济）约 2 年约 50 单，盈利约 5000 元。</li>
+      <li><b>留存</b>：运营 1500 人宿舍社群约 1 年；与 5 家校外商家合作配送约 6 个月、约 100 单/天。</li>
+      <li><b>海外与数据</b>：CET-6、英文书面可写，熟悉海外平台；用统计漏斗、Excel 与 SQL 基础做复盘。</li>
+    </ul>
+    <button class="btn btn-main modal-close" id="quickClose" type="button">关闭</button>
+  </div>
+</div>
+
+<div id="burst" aria-hidden="true"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   唐雪情 Avery 作品集 —— 数据配置区（改文案只动这里）
+   层级：首页 = 圆形像素星球；点击星尘散发 → 进入星球内部
+         详情页 = 漂浮像素农场群岛，一座岛一个项目/主题。
+   事实边界：数字只用已核实口径；不写参与人次；雅思 7.5 是
+   目标；语言写 CET-6；不虚构跨境平台开店经历。
+   ============================================================ */
+const PLANETS = [
+  { id:"ai", name:"AI 产品", en:"AI PRODUCT", size:"large", cls:"p-ai", x:36,y:33,size:248,ring:true,z:8, seed:11,
+    intro:"从需求发现到 AI 产品落地：拆解需求、设计功能与反馈机制，上线后用数据漏斗复盘迭代。",
+    colors:{ocean:"#3556A8",land:"#35B5A0",land2:"#8FE3C8",cloud:"#EAF4FF",glow:"#9FE8D4",node:"#FFE9A8",band:"#7A6FD0",ring:"#C8BDD9"},
+    islands:[
+      { name:"《渝知多少》岛", kind:"quiz",
+        desc:"主导策划并上线的 AI 互动答题产品，已部署在 GitHub Pages。围绕『让一局更容易答完』做需求拆解、题库设计、反馈机制与上线后的匿名数据观察，按『发现问题 → 数据验证 → 迭代』推进，关注开始率、完成率与中途流失节点。",
+        facts:[
+          "220 道题目 · 6 大分类 · 每局抽取 24 题 · 约 3 分钟一局",
+          "6 级称号 · 音效反馈 · 错题回顾 · 已见题记忆（降低连续重复）",
+          "GitHub Pages 上线 · 51LA 匿名统计开始/完成事件 · 不收集个人身份与成绩"
+        ],
+        story:[
+          {title:"问题 01｜单局题量偏长，容易拉低完成率", text:"把单局题量控制在 24 题（6 类各 4 题），答题页加入进度条、连对提示与等级反馈，让用户始终知道『离下一个称号还差几题』；无需注册即可直接开答。"},
+          {title:"问题 02｜连续抽到做过的题，体验重复", text:"加入已见题记忆机制，降低连续重复；错题回顾不只给分数，还展示正确答案与解析，让一局结束后有可带走的收获。"},
+          {title:"问题 03｜51LA 事件分析默认未开启，看不到开始/完成数据", text:"用 history.pushState 将开始、完成分别上报为 ?quiz=start 与 ?quiz=complete 两个虚拟页面，在 51LA 后台『访问页面』对比访问量，得到开始→完成漏斗；根据开始与完成的差值判断流失节点，再调整题库与交互流程。"},
+          {title:"迭代原则｜题库事实自己把关", text:"题库由本人逐题核对，AI 只用于出题整理、选项润色与页面实现；涉及人物与作品的题目必须有来源，避免生成不实内容。"}
+        ],
+        links:[
+          {href:"https://tang1717177-del.github.io/yu-zhi-duo-shao/", text:"点开亲自体验《渝知多少》"},
+          {href:"https://github.com/tang1717177-del/yu-zhi-duo-shao", text:"查看 GitHub 仓库"}
+        ],
+        gallery:[
+          {src:"images/quiz/quiz-home.webp", alt:"《渝知多少》首页截图", caption:"首页｜题库与玩法入口"},
+          {src:"images/quiz/quiz-question.webp", alt:"《渝知多少》答题页截图", caption:"答题页｜进度、连对与即时解析"},
+          {src:"images/quiz/quiz-levels.webp", alt:"《渝知多少》等级与称号说明截图", caption:"等级说明｜6 级称号与晋级规则"},
+          {src:"images/quiz/quiz-result.webp", alt:"《渝知多少》成绩页截图", caption:"结果页｜得分、称号与分项表现"}
+        ] },
+      { name:"雅思学习空间岛", kind:"ielts",
+        desc:"为『2027 年 2 月前后雅思总分 7.5（目标）』自建的学习产品，用 AI 辅助编程完成第一版并自用迭代：先把每天学什么拆成能执行、能打卡的任务，再逐步补全模块。",
+        facts:[
+          "每日学习任务 · 口语 Part 1/2/3 计时练习与 AI 点评",
+          "单词闪卡 · 间隔复习 · 错题本 · 打卡与近 12 周记录",
+          "听力 / 阅读 / 语法 / 写作模块扩展中"
+        ],
+        story:[
+          {title:"需求拆解｜从目标到每日任务", text:"把总分 7.5 的目标拆成听力、口语、阅读、语法、写作和单词任务；首页直接显示今日练习 0/5、待复习词数与连续打卡，打开就知道今天还差什么。"},
+          {title:"测试迭代｜口语不是纯题库", text:"口语模块做成 Part 1/2/3 计时作答 + AI 考官按雅思标准点评；单词模块用闪卡 + 间隔复习，按到期数量安排（界面显示待复习 25 个），减少无效重复。"},
+          {title:"进度与诚实边界", text:"每日任务、口语练习、单词闪卡、课堂复盘与打卡记录已做第一版；听力/阅读/语法/写作仍在扩展中。雅思 7.5 是 2027 年 2 月前的目标，不是已取得成绩。"}
+        ],
+        gallery:[
+          {src:"images/ielts/ielts-2.webp", alt:"雅思学习空间今日总览截图", caption:"今日｜每日总览与打卡"},
+          {src:"images/ielts/ielts-3.webp", alt:"雅思学习空间训练页截图", caption:"训练｜每日五项任务"},
+          {src:"images/ielts/ielts-4.webp", alt:"雅思学习空间生词本截图", caption:"生词｜闪卡与间隔复习"},
+          {src:"images/ielts/ielts-5.webp", alt:"雅思学习空间课堂复盘截图", caption:"复盘｜课堂笔记自动拆解"},
+          {src:"images/ielts/ielts-6.webp", alt:"雅思学习空间记录与目标截图", caption:"记录｜目标、打卡与近 12 周"},
+          {src:"images/ielts/ielts-1.webp", alt:"雅思学习空间启动加载页截图", caption:"启动｜准备今日五项训练"}
+        ] },
+      { name:"AI 工作流岛", kind:"workflow",
+        desc:"把 AI 真正用进工作流，而不是停留在『会用什么工具』：从需求拆解、快速原型到测试迭代与数据复盘，每一步都对应到做过的项目。",
+        tools:[
+          {name:"ChatGPT", icon:"openai"},
+          {name:"Claude", icon:"anthropic"},
+          {name:"DeepSeek", short:"DS"},
+          {name:"Gemini", icon:"googlegemini"},
+          {name:"Codex", short:"CX"},
+          {name:"DeepSeek Harness", short:"DSH"},
+          {name:"Muse", short:"M"},
+          {name:"即梦", short:"即"},
+          {name:"X", icon:"x"},
+          {name:"Instagram", icon:"instagram"},
+          {name:"YouTube", icon:"youtube"},
+          {name:"Threads", icon:"threads"},
+          {name:"TikTok", icon:"tiktok"}
+        ],
+        story:[
+          {title:"需求拆解｜雅思学习空间", text:"目标『2027 年 2 月前雅思总分 7.5』被拆成每日五项训练、口语计时 + AI 点评、单词间隔复习、错题本与打卡；先做能自用的第一版，听力/阅读/语法/写作再逐步扩展。"},
+          {title:"快速原型｜《渝知多少》", text:"用 AI 辅助编程快速搭出可上线版本，把 220 道题库、6 类抽 24 题、6 级称号、错题回顾与已见题记忆先跑通，再根据真实使用反馈改交互与题库。"},
+          {title:"测试迭代｜口语与单词模块", text:"口语没有做成纯题库，而是计时作答 + AI 按雅思标准点评；单词按到期数量安排闪卡复习（如待复习 25 个），减少无效重复。每轮只改一个影响完成率的问题，改完再自测。"},
+          {title:"内容生产｜3 个月实习", text:"用 ChatGPT / Claude 辅助竞品分析、选题策划、文案优化与视觉创意整理，把 AI 用在真实品牌内容流程里。"},
+          {title:"数据复盘｜51LA 开始/完成漏斗", text:"《渝知多少》把开始与完成分别上报为 ?quiz=start / ?quiz=complete 虚拟页面，在 51LA 后台对比两个页面访问量；用开始→完成漏斗定位流失，再调整单局题量与答题反馈。"}
+        ] }
+    ]},
+  { id:"content", name:"内容与品牌", en:"CONTENT & BRAND", size:"large", cls:"p-content", x:76,y:24,size:205,ring:true,z:7, seed:23,
+    intro:"从用户洞察到内容策划与数据优化：在真实账号上完成选题、生产、分发、互动与复盘的完整链路。",
+    colors:{ocean:"#6A7FC0",land:"#69B56B",land2:"#D9A8C8",cloud:"#FFF4FA",glow:"#CFE6C8",node:"#FFE9A8",band:"#A6A8C4",ring:"#E8D9B8"},
+    islands:[
+      { name:"内容运营实习岛", kind:"intern",
+        desc:"苏州某服饰有限公司品牌内容运营实习（3 个月）：参与小红书冷启动与多平台矩阵运营，做过竞品分析、用户偏好研究、选题策划、图文生产、发布与数据复盘。",
+        facts:[
+          "3 个月实习 · 30+ 条内容 · 31,000+ 曝光 · 700+ 互动",
+          "小红书 30 篇笔记：累计曝光约 3.18 万 · 观看 3,751 · 点赞 737",
+          "单篇最高曝光 5,954（秋冬线下演唱会穿搭选题）",
+          "平台：小红书 / 抖音 / 视频号 / 公众号；AI 辅助竞品分析、选题与文案"
+        ],
+        gallery:[
+          {src:"images/content/content-001pro-deep-purple.webp", alt:"内容作品：001pro 深紫色图文封面", caption:"001pro｜深紫色穿搭图文"},
+          {src:"images/content/content-028-angola-red.webp", alt:"内容作品：028 安格拉红图文封面", caption:"028｜安格拉红穿搭图文"},
+          {src:"images/content/content-028-pink-purple.webp", alt:"内容作品：028 粉紫图文封面", caption:"028｜粉紫穿搭图文"},
+          {src:"images/content/content-028-black.webp", alt:"内容作品：028 黑色图文封面", caption:"028｜黑色穿搭图文"},
+          {src:"images/content/content-028-cinnamon-pink.webp", alt:"内容作品：028 肉桂粉图文封面", caption:"028｜肉桂粉穿搭图文"},
+          {src:"images/content/content-aw330-coffee.webp", alt:"内容作品：AW330 咖啡色图文封面", caption:"AW330｜咖啡色一衣多穿图文"},
+          {src:"images/content/content-aw330-lilac.webp", alt:"内容作品：AW330 浅紫色图文封面", caption:"AW330｜浅紫色一衣多穿图文"},
+          {src:"images/content/content-aw2606-deep-purple.webp", alt:"内容作品：AW2606 深紫色图文封面", caption:"AW2606｜深紫色摇粒绒图文"}
+        ],
+        links:[
+          {href:"https://www.xiaohongshu.com/user/profile/60e00fd0000000000100ba21", text:"查看运营的小红书账号"}
+        ] },
+      { name:"选题与复盘岛", kind:"review",
+        desc:"从用户洞察到选题落地，再把复盘结论变成下一轮内容；实习期间也参与输出了一版小红书三账号矩阵的内容梳理与规划。",
+        facts:[
+          "竞品分析与用户偏好研究：围绕面料科普、户外场景、穿搭分享、工厂探店定选题",
+          "系列化选题：演唱会穿搭系列中单篇最高曝光 5,954；用曝光、封面点击率、观看、互动数据复盘",
+          "账号矩阵规划（1 主 2 垂、流量闭环）：品牌主号承接形象与成交，面料号做 70% 摇粒绒面料科普测评 + 30% 功能面料，穿搭号做 70% 单品搭配 + 30% 场景搭配",
+          "内容流转：面料号专业种草 → 穿搭号实穿展示 → 主号承接成交；三账号互 @、合集互链、评论区导流、统一话题",
+          "冷启动节奏：前 7 天先发 3 条品牌内容，第 2–4 周按周排期；梳理三账号的头像、简介、合集、认证与私信分流等基础设定",
+          "可迁移能力：账号矩阵规划 / 账号定位 / 栏目与合集设计 / 选题排期 / 数据复盘"
+        ] }
+    ]},
+  { id:"global", name:"海外与跨境", en:"GLOBAL & CROSS-BORDER", size:"large", cls:"p-global", x:63,y:70,size:206,ring:true,z:9, seed:37,
+    intro:"面向全球用户的内容传播与运营探索：英语书面能力、海外平台内容生态认知，加上校园商业里可迁移的选品、定价、社群获客与履约经验。",
+    colors:{ocean:"#2F6FC4",land:"#7FC46B",land2:"#E8C98A",cloud:"#FFFFFF",glow:"#A8D8EA",node:"#FFE9A8",band:"#5E9BD8",ring:"#D9E8F5"},
+    islands:[
+      { name:"英语与海外平台岛", kind:"english",
+        desc:"CET-6，英文书面可写、口语持续提升中。对主流海外内容平台的生态、内容形式与运营逻辑有系统认知，能把国内内容运营经验迁移过去。",
+        facts:[
+          "CET-6 · 英文内容读写",
+          "雅思总分 7.5 为 2027 年 2 月前后目标（目标，非已取得）",
+          "以下为平台生态理解与能力迁移方向，不虚构海外账号运营数据"
+        ],
+        platforms:[
+          {name:"X（原 Twitter）", icon:"x", eco:"实时资讯与公共讨论，热点生命周期短，靠话题标签、转发与评论扩散。", analog:"微博", transfer:"热点捕捉 · 短文案 · 话题标签 · 实时互动"},
+          {name:"Threads", icon:"threads", eco:"Meta 的轻量图文社区，强调短观点与对话，和 Instagram 账号生态互通。", analog:"微博 / 轻量版小红书", transfer:"短观点表达 · 评论区互动 · 话题运营"},
+          {name:"Instagram", icon:"instagram", eco:"视觉优先的生活方式社区，图文、Reels、Stories 多形态并用，适合品牌视觉种草。", analog:"小红书", transfer:"视觉封面 · 图文排版 · 标签话题 · UGC 互动"},
+          {name:"TikTok", icon:"tiktok", eco:"短视频娱乐与发现平台，强算法推荐，前 3 秒钩子与完播率决定分发。", analog:"抖音", transfer:"短视频脚本 · 开头钩子 · 节奏控制 · 评论区运营"},
+          {name:"YouTube", icon:"youtube", eco:"长视频 + 搜索/订阅，内容有长尾搜索价值，标题、封面与系列栏目很关键。", analog:"B站", transfer:"SEO 关键词 · 标题封面 · 系列化栏目 · 长尾内容沉淀"}
+        ] },
+      { name:"可迁移商业经验岛", kind:"transfer",
+        desc:"把闲鱼真实交易里练出的选品、定价、沟通和售后能力，迁移到跨境平台的商品与用户运营场景；也在『跨境运营的一天』模拟器中体验岗位流程。",
+        facts:[
+          "约 2 年闲鱼交易：行情跟踪、选品、定价、议价、发货与售后，和电商运营链路相通",
+          "跨境运营模拟：在可玩岗位说明书中了解跨境运营岗位与流程",
+          "可迁移能力：用户需求判断、价格带设计、商品内容包装、客服与售后"
+        ],
+        links:[
+          {href:"https://dxtmgame.pages.dev/", text:"体验跨境运营的一天"}
+        ] }
+    ]},
+  { id:"business", name:"商业运营", en:"BUSINESS", size:"small", cls:"p-business", x:90,y:55,size:112,ring:false,z:4, seed:41,
+    intro:"从真实交易和用户需求中积累商业运营经验：三段校园商业，跑通选品、定价、获客、履约与售后。",
+    colors:{ocean:"#C47A3A",land:"#E8B45A",land2:"#9AB86B",cloud:"#FFF0D5",glow:"#F0D9A8",node:"#FFF3C4",band:"#A85E4E",ring:"#E8C98A"},
+    islands:[
+      { name:"周边交易岛", kind:"merch",
+        desc:"围绕二次元周边、专辑小卡等粉丝消费做交易，也做过演出代拍、卖 fo 等粉丝经济相关业务；从行情跟踪、比价选品到定价、咨询与售后全链路自己跑。",
+        facts:[
+          "持续约 2 年 · 累计成交约 50 单 · 盈利约 5000 元",
+          "行情跟踪、多渠道比价、选品、定价、咨询、售后",
+          "粉丝经济场景：二次元周边 / 专辑小卡 / 演出代拍 / 卖 fo"
+        ] },
+      { name:"宿舍社群岛", kind:"community",
+        desc:"运营宿舍社群小卖部：围绕高频需求选品采购，负责定价、订单汇总与配送交付。",
+        facts:["覆盖约 1500 人宿舍社群 · 持续约 1 年","选品、采购、定价、订单汇总、配送"] },
+      { name:"校园配送岛", kind:"delivery",
+        desc:"与校外商家合作的校园配送服务：商家沟通、订单汇总、配送协调与售后。",
+        facts:["与 5 家校外商家合作 · 约 6 个月","约 100 单/天"] }
+    ]},
+  { id:"design", name:"视觉创意", en:"VISUAL & CREATIVE", size:"small", cls:"p-design", x:13,y:74,size:104,ring:false,z:4, seed:53,
+    intro:"视觉表达与多媒体创意实践：用设计工具和 AI 图像能力，为内容与产品做视觉支撑。",
+    colors:{ocean:"#8A5FB0",land:"#C88AD0",land2:"#7FD1B9",cloud:"#F7EDFF",glow:"#D9C7F0",node:"#FFE9A8",band:"#6A7FC0",ring:"#D9C7F0"},
+    islands:[
+      { name:"视觉表达岛", kind:"visual",
+        desc:"视觉表达与多媒体创意实践：把平面设计、动效与 AI 图像能力用到内容与产品上。",
+        facts:[
+          "主修课程：平面设计（PS）、AE 数字动画技术、UI 创新技术",
+          "工具：Photoshop、剪映；AI 辅助图像生成与素材整理",
+          "实践方向：封面与图文排版、短视频剪辑、界面视觉基础"
+        ] }
+    ]},
+  { id:"tech", name:"技术探索", en:"TECH EXPLORATION", size:"small", cls:"p-tech", x:88,y:84,size:98,ring:false,z:5, seed:67,
+    intro:"技术基础与数字产品实现：理解产品如何被做出来，并能用 AI 辅助编程把想法快速落地成可体验的网页。",
+    colors:{ocean:"#2B4A8F",land:"#3FA8C4",land2:"#9FE8D4",cloud:"#DDE8F5",glow:"#8FD8E8",node:"#FFE9A8",band:"#3556A8",ring:"#8FD8E8"},
+    islands:[
+      { name:"数字媒体技术岛", kind:"tech",
+        desc:"数字媒体技术本科背景，能把编程、数据库与数据工具用到实际项目：从网页部署到 AI 辅助编程，再到数据复盘。",
+        facts:[
+          "主修课程：Web 前端技术、数据库、Python、JavaScript",
+          "开发基础：Python、JavaScript、C++ / C#（基础）、Unity、UE5",
+          "数据与办公：数据库基础 · SQL / Excel 基础 · Office / 飞书",
+          "项目实践：《渝知多少》GitHub Pages 上线；雅思学习空间自用迭代；持续用 AI 辅助编程做原型"
+        ] }
+    ]}
+];
+const ICONS = {"x":"M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z", "instagram":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077", "youtube":"M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z", "threads":"M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z", "tiktok":"M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z", "openai":"M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z", "anthropic":"M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z", "googlegemini":"M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"};
+
+const reducedMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+function isReduced(){ return reducedMq.matches; }
+
+/* ---------- 工具：确定性随机与颜色混合 ---------- */
+function hash(x,y,s){ let n = Math.sin(x*127.1 + y*311.7 + s*74.7) * 43758.5453; return n - Math.floor(n); }
+function hexRgb(h){ return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]; }
+function shade(hex,f){ const c=hexRgb(hex).map(v=>Math.max(0,Math.min(255,Math.round(v*f))));
+  return "rgb("+c[0]+","+c[1]+","+c[2]+")"; }
+function px(ctx,x,y,w,h,color){ ctx.fillStyle=color; ctx.fillRect(x,y,w,h); }
+
+/* ============================================================
+   首页圆形像素星球：逐像素绘制球体
+   大陆板块 + 云带 + 晨昏线明暗（左上受光）+ 大气光晕边缘
+   ============================================================ */
+function drawPlanet(canvas,p){
+  // 画布：带星环时更宽；像素网格绘制，CSS 放大并 pixelated
+  const W=p.ring?168:104, H=p.ring?118:104, ctx=canvas.getContext("2d");
+  canvas.width=W; canvas.height=H;
+  const cx=W/2, cy=H/2, R=p.ring?36:42;
+  const patches=[];
+  for(let i=0;i<10;i++){
+    const a=hash(i,1,p.seed)*Math.PI*2, r=hash(i,2,p.seed)*0.62;
+    patches.push({x:Math.cos(a)*r, y:Math.sin(a)*r*0.9,
+      rx:0.16+hash(i,3,p.seed)*0.3, ry:0.1+hash(i,4,p.seed)*0.2});
+  }
+  // 星环（后半）：倾斜椭圆环带，像素点阵，画在球体之前
+  function ringHalf(front){
+    if(!p.ring) return;
+    const tilt=-0.32, rx=R*2.05, ry=R*0.52;
+    for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+      const dx=x-cx, dy=y-cy;
+      const u=dx*Math.cos(tilt)-dy*Math.sin(tilt), v=dx*Math.sin(tilt)+dy*Math.cos(tilt);
+      const e=(u*u)/(rx*rx)+(v*v)/(ry*ry);
+      if(e<0.62||e>1.02) continue;
+      const isFront = v>0;
+      if(isFront!==front) continue;
+      if(Math.hypot(dx,dy)<R*0.98 && !front) continue;
+      const band=Math.floor(e*9)%3;
+      const col=band===0?p.colors.ring:(band===1?shade(p.colors.ring,0.72):"#EFE6D0");
+      if(hash(x,y,p.seed+21)>0.12) px(ctx,x,y,1,1,shade(col,front?1:0.8));
+    }
+  }
+  ringHalf(false);
+  // 球体：大陆 + 纬度色带 + 云旋涡 + 晨昏线
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const dx=(x-cx)/R, dy=(y-cy)/R, r2=dx*dx+dy*dy;
+    if(r2>1.14) continue;
+    if(r2>1){ if(hash(x,y,p.seed)>0.4) px(ctx,x,y,1,1,shade(p.colors.glow,0.5)); continue; }
+    let light=1.16-(dx+0.55)*0.55-(dy+0.4)*0.3;
+    light=Math.max(0.32,Math.min(1.22,Math.round(light*7)/7));
+    let land=false;
+    for(const q of patches){
+      const ex=(dx-q.x)/q.rx, ey=(dy-q.y)/q.ry;
+      if(ex*ex+ey*ey<0.75+hash(x>>1,y>>1,p.seed)*0.55){ land=true; break; }
+    }
+    // 纬度色带（气态行星条纹感）
+    const band=Math.sin(dy*7+p.seed)>0.45;
+    let base=land?(hash(x,y,p.seed)>0.42?p.colors.land:p.colors.land2)
+                 :(band&&p.colors.band?p.colors.band:p.colors.ocean);
+    if(dy<-0.82&&hash(x,y,p.seed+9)>0.3) base="#EAF2FA";
+    px(ctx,x,y,1,1,shade(base,light));
+    if(land&&hash(x*3,y*3,p.seed+5)>0.93&&light>0.6) px(ctx,x,y,1,1,p.colors.node);
+    const cloud=Math.sin(y*0.34+Math.sin(x*0.12+p.seed)*2.4+p.seed)+hash(x>>2,y,p.seed+3)*0.9;
+    if(cloud>1.3&&light>0.5) px(ctx,x,y,1,1,shade(p.colors.cloud,Math.min(1.08,light+0.1)));
+    if(r2>0.94) px(ctx,x,y,1,1,shade(p.colors.glow,light*0.95));
+    if(r2>0.985) px(ctx,x,y,1,1,"#23233C");
+  }
+  ringHalf(true);
+  // 环上星尘亮点
+  if(p.ring) for(let i=0;i<26;i++){
+    const a=hash(i,8,p.seed)*Math.PI*2, rr=1.35+hash(i,9,p.seed)*0.65;
+    const x=Math.round(cx+Math.cos(a)*R*rr), y=Math.round(cy+Math.sin(a)*R*rr*0.3-Math.cos(a)*R*rr*0.3);
+    if(x>0&&x<W&&y>0&&y<H) px(ctx,x,y,1,1,"#FFF6D8");
+  }
+}
+
+/* ============================================================
+   详情页漂浮农场岛：粗像素绘制（草地/树/作物/栅栏/建筑/土锥）
+   ============================================================ */
+function tree(ctx,x,y,s){
+  px(ctx,x+2*s,y+6*s,2*s,4*s,"#5F4330");
+  px(ctx,x,y,6*s,3*s,"#3E6347"); px(ctx,x+s,y-2*s,4*s,2*s,"#4E7E52");
+  px(ctx,x+s,y+s,1*s,1*s,"#7FA86B"); px(ctx,x+4*s,y+2*s,1*s,1*s,"#7FA86B");
+}
+function house(ctx,x,y,roof){
+  px(ctx,x,y+4,16,10,"#EFE6D0"); px(ctx,x-2,y,20,5,roof); px(ctx,x+6,y+7,4,7,"#5F4330");
+  px(ctx,x+2,y+6,3,3,"#FFE9A8"); px(ctx,x+11,y+6,3,3,"#FFE9A8");
+}
+function fence(ctx,x,y,n){
+  for(let i=0;i<n;i++){ px(ctx,x+i*6,y,2,6,"#8A6544"); }
+  px(ctx,x,y+2,n*6-4,1,"#A97A4E");
+}
+function crops(ctx,x,y,rows,cols,color){
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    px(ctx,x+c*6,y+r*5,4,2,"#4A3524"); px(ctx,x+c*6+1,y+r*5-2,2,2,color);
+  }
+}
+function drawIsland(canvas,kind){
+  const W=96,H=72,ctx=canvas.getContext("2d"); canvas.width=W; canvas.height=H;
+  // 泥土岩石锥底（阶梯收窄）
+  for(let y=40;y<70;y++){
+    const t=(y-40)/30, half=Math.round(42*(1-t*0.88));
+    const col = y<46 ? "#6E5138" : (y<58 ? "#5F4330" : "#4A3524");
+    px(ctx,48-half,y,half*2,1,col);
+    for(let x=48-half;x<48+half;x++) if(hash(x,y,7)>0.9) px(ctx,x,y,2,1,"#7A6A55");
+  }
+  // 草地顶面（椭圆阶梯 + 棋盘草色）
+  for(let y=26;y<42;y++){
+    const t=(y-34)/9, half=Math.round(44*Math.sqrt(Math.max(0,1-t*t*0.55)));
+    for(let x=48-half;x<48+half;x++){
+      const edge = (x<48-half+3||x>48+half-4||y<28);
+      px(ctx,x,y,1,1, edge ? "#7FA86B" : (((x>>2)+(y>>2))%2 ? "#5E8C61" : "#67966A"));
+    }
+  }
+  // 土路
+  for(let y=34;y<42;y++) px(ctx,45,y,6,1,"#C9B18C");
+  fence(ctx,14,27,4); fence(ctx,64,27,4);
+  tree(ctx,10,20,1); tree(ctx,78,18,1);
+  // 各岛地标建筑/场景
+  if(kind==="quiz"){ house(ctx,38,12,"#5B4A7A"); px(ctx,45,4,6,6,"#E8B45A"); px(ctx,47,5,2,3,"#4A3319"); crops(ctx,16,34,2,3,"#C8BDD9"); }
+  else if(kind==="ielts"){ house(ctx,40,13,"#4A6B8A"); px(ctx,62,24,10,7,"#EFE6D0"); px(ctx,63,25,8,1,"#777C9F"); px(ctx,63,27,8,1,"#A6A8C4"); crops(ctx,14,34,2,3,"#FFE9A8"); }
+  else if(kind==="workflow"){ px(ctx,36,16,24,12,"rgba(168,216,234,.85)"); px(ctx,36,16,24,2,"#4E7E7A");
+    for(let i=0;i<4;i++) px(ctx,38+i*6,16,1,12,"#4E7E7A"); crops(ctx,40,32,2,3,"#7FD1B9"); }
+  else if(kind==="intern"){ house(ctx,38,12,"#8A4E5E"); crops(ctx,14,33,2,4,"#E8B45A"); crops(ctx,64,33,2,3,"#C8BDD9"); }
+  else if(kind==="review"){ px(ctx,38,14,20,13,"#EFE6D0"); px(ctx,36,12,24,3,"#5F4330");
+    px(ctx,41,22,3,4,"#777C9F"); px(ctx,46,19,3,7,"#5E8C61"); px(ctx,51,16,3,10,"#E8B45A"); }
+  else if(kind==="english"){ px(ctx,30,30,36,9,"#4A7EA8"); px(ctx,34,33,8,1,"#A8D8EA"); px(ctx,50,36,10,1,"#A8D8EA");
+    px(ctx,58,24,14,3,"#8A6544"); px(ctx,64,15,2,10,"#5F4330"); px(ctx,66,15,7,6,"#EFE6D0"); }
+  else if(kind==="transfer"||kind==="merch"){ px(ctx,36,16,24,4,"#A97A4E"); px(ctx,38,20,2,9,"#5F4330"); px(ctx,56,20,2,9,"#5F4330");
+    px(ctx,40,23,6,6,"#C9B18C"); px(ctx,48,23,6,6,"#B8C3D4"); px(ctx,64,26,7,7,"#8A6544"); }
+  else if(kind==="community"){ house(ctx,26,14,"#6B5B7A"); house(ctx,52,16,"#4E7E7A"); }
+  else if(kind==="delivery"){ house(ctx,34,13,"#7A5A3C"); px(ctx,60,27,8,7,"#C9B18C"); px(ctx,70,29,7,6,"#8A6544");
+    px(ctx,58,35,14,2,"#3E2C20"); px(ctx,59,33,3,3,"#23233C"); px(ctx,68,33,3,3,"#23233C"); }
+  else if(kind==="visual"){ px(ctx,42,14,13,11,"#EFE6D0"); px(ctx,44,16,9,7,"#777C9F"); px(ctx,46,18,5,4,"#C8BDD9");
+    px(ctx,43,25,2,7,"#5F4330"); px(ctx,52,25,2,7,"#5F4330"); crops(ctx,14,33,2,4,"#E8B45A"); crops(ctx,64,33,2,3,"#A6A8C4"); }
+  else { house(ctx,38,13,"#2B3A5E"); px(ctx,58,8,2,12,"#B8C3D4"); px(ctx,55,8,8,2,"#8FD8E8");
+    px(ctx,16,32,16,2,"#8FD8E8"); px(ctx,20,28,2,5,"#8FD8E8"); px(ctx,28,28,2,5,"#8FD8E8"); }
+  // 花草点缀与灯笼
+  for(let i=0;i<26;i++){ const x=10+Math.floor(hash(i,3,9)*76), y=30+Math.floor(hash(i,4,9)*10);
+    px(ctx,x,y,1,1, hash(i,5,9)>0.5 ? "#FFE9A8" : "#E8E5F0"); }
+  px(ctx,24,24,3,4,"#E8B45A"); px(ctx,70,24,3,4,"#E8B45A");
+}
+
+/* ---------- 背景星空：像素星 / 云 / 月亮 ---------- */
+function drawSky(){
+  const c=document.getElementById("sky"), ctx=c.getContext("2d");
+  const W=480,H=270; c.width=W; c.height=H;
+  for(let i=0;i<520;i++){
+    const x=Math.floor(hash(i,1,3)*W), y=Math.floor(hash(i,2,3)*H*0.92);
+    const s=hash(i,3,3)>0.88?2:1;
+    px(ctx,x,y,s,s, hash(i,4,3)>0.4 ? "#E8E5F0" : "#A6A8C4");
+    if(s===2){ px(ctx,x-1,y+0,1,1,"#C8BDD9"); px(ctx,x+2,y,1,1,"#C8BDD9"); }
+  }
+  // 像素弯月（右上）
+  for(let y=0;y<34;y++) for(let x=0;x<34;x++){
+    const d1=Math.hypot(x-17,y-17), d2=Math.hypot(x-24,y-13);
+    if(d1<15 && d2>12.5) px(ctx,420+x,26+y,1,1,"#F2EDF7");
+  }
+  // 像素云团
+  function cloud(cx,cy,s,col){
+    const rows=[[6,14],[3,20],[0,26],[2,22]];
+    rows.forEach((r,i)=>px(ctx,cx+r[0]*s,cy+i*3*s,r[1]*s,3*s,col));
+  }
+  cloud(30,44,1,"rgba(119,124,159,.5)"); cloud(330,96,1,"rgba(119,124,159,.4)");
+  cloud(150,150,1,"rgba(166,168,196,.32)"); cloud(400,180,1,"rgba(119,124,159,.35)");
+}
+
+/* ---------- 页底像素农场风景带 ---------- */
+function drawFarm(){
+  const c=document.getElementById("farm"), ctx=c.getContext("2d");
+  const W=720,H=95;
+  // 远山与森林剪影
+  for(let x=0;x<W;x++){
+    const mh=34+Math.round(Math.sin(x*0.012)*10+Math.sin(x*0.03+2)*5);
+    px(ctx,x,H-38-mh,1,mh,"#3E4468");
+  }
+  for(let i=0;i<70;i++){ const x=Math.floor(hash(i,1,8)*W), h=12+Math.floor(hash(i,2,8)*14);
+    for(let y=0;y<h;y++){ const w=Math.max(1,Math.round((h-y)*0.55)); px(ctx,x-w,H-34-h+y,w*2,1,"#2E3B4E"); } }
+  // 地面草地与土路
+  px(ctx,0,H-36,W,36,"#3E6347");
+  for(let x=0;x<W;x++) for(let y=H-36;y<H;y++)
+    if(hash(x,y,8)>0.82) px(ctx,x,y,2,1,"#5E8C61");
+  for(let i=0;i<26;i++) px(ctx,300+i*5,H-8-Math.round(i*0.55),14,3,"#C9B18C");
+  // 作物行
+  for(let r=0;r<3;r++) for(let i=0;i<16;i++){
+    px(ctx,36+i*13,H-30+r*9,9,3,"#4A3524"); px(ctx,39+i*13,H-33+r*9,3,3, r%2?"#E8B45A":"#7FA86B");
+  }
+  // 池塘与月亮倒影
+  for(let y=0;y<16;y++){ const w=150-Math.abs(y-8)*9; px(ctx,520-w/2,H-26+y,w,1,"#4A7EA8"); }
+  px(ctx,512,H-22,16,3,"#E8E5F0"); px(ctx,508,H-17,24,2,"#B8C3D4"); px(ctx,514,H-12,12,2,"#E8E5F0");
+  // 小木屋与灯光
+  px(ctx,648,H-58,44,24,"#EFE6D0"); px(ctx,644,H-64,52,8,"#5F4330");
+  px(ctx,664,H-48,10,14,"#5F4330"); px(ctx,652,H-52,8,8,"#FFE9A8"); px(ctx,680,H-52,8,8,"#FFE9A8");
+  // 栅栏
+  fence(ctx,250,H-42,10); fence(ctx,420,H-42,6);
+  // 灯笼与萤火虫
+  [120,300,470,620].forEach(x=>{ px(ctx,x,H-46,2,12,"#3E2C20"); px(ctx,x-2,H-50,6,6,"#E8B45A"); });
+  for(let i=0;i<40;i++) px(ctx,Math.floor(hash(i,6,8)*W),H-20-Math.floor(hash(i,7,8)*34),2,2,"#FFE9A8");
+}
+
+/* ---------- 星尘粒子散发 ---------- */
+function burst(cx,cy){
+  if(isReduced()) return;
+  const layer=document.getElementById("burst");
+  const colors=["#E8E5F0","#C8BDD9","#E8B45A","#9FE8D4","#B8C3D4"];
+  for(let i=0;i<46;i++){
+    const s=document.createElement("i");
+    const size=3+Math.random()*6;
+    s.style.width=size+"px"; s.style.height=size+"px";
+    s.style.left=cx+"px"; s.style.top=cy+"px";
+    s.style.background=colors[i%colors.length];
+    layer.appendChild(s);
+    const a=Math.random()*Math.PI*2, d=70+Math.random()*190;
+    s.animate([
+      {transform:"translate(0,0) rotate(0deg)",opacity:1},
+      {transform:"translate("+Math.cos(a)*d+"px,"+(Math.sin(a)*d-46)+"px) rotate("+(Math.random()*260-130)+"deg)",opacity:0}
+    ],{duration:560+Math.random()*240,easing:"cubic-bezier(.17,.67,.35,1)"}).onfinish=()=>s.remove();
+  }
+}
+
+/* ---------- 首页星球生成、hash 路由与详情 ---------- */
+const stage=document.getElementById("stage"), listNav=document.getElementById("listNav");
+const stageInner=document.getElementById("stageInner");
+const homeEl=document.getElementById("home"), detailEl=document.getElementById("detail");
+const aboutEl=document.getElementById("aboutView"), contactEl=document.getElementById("contactView");
+const views=[homeEl, detailEl, aboutEl, contactEl];
+let currentPlanet=null;
+let navLock=false;
+let pendingOrigin=null;
+const STAGE_W=760, STAGE_H=720;
+const planetItems=[];
+
+/* 星球画布整体等比缩放：桌面端按左右分栏的可用宽高取较小比例，
+   单列/手机端按容器宽度缩放。这样任何尺寸下都保持同一套错落构图与“三大三小”层级。 */
+function fitStage(){
+  if(!stageInner || homeEl.classList.contains("hidden")) return;
+  const sw=stage.clientWidth;
+  if(!sw) return;
+  const wide=window.matchMedia("(min-width:941px)").matches;
+  let k;
+  if(wide){
+    const sh=stage.clientHeight || STAGE_H;
+    k=Math.min(sw/STAGE_W, sh/STAGE_H);
+  }else{
+    k=Math.min(1.02, sw/STAGE_W);
+  }
+  k=Math.max(0.1, k);
+  stageInner.style.width=(STAGE_W*k)+"px";
+  stageInner.style.height=(STAGE_H*k)+"px";
+  planetItems.forEach(({p,cv})=>{
+    const base=p.ring ? p.size*1.72 : p.size;
+    cv.style.width=(base*k)+"px";
+  });
+  if(wide){ stage.style.height=""; }
+  else{ stage.style.height=(STAGE_H*k)+"px"; }
+}
+let fitRaf=0;
+function scheduleFit(){
+  if(fitRaf) return;
+  fitRaf=requestAnimationFrame(()=>{ fitRaf=0; fitStage(); });
+}
+window.addEventListener("resize", scheduleFit);
+window.addEventListener("orientationchange", scheduleFit);
+
+function showOnly(view){
+  views.forEach(el=>el.classList.toggle("hidden", el!==view));
+  window.scrollTo(0,0);
+}
+function iconSvg(key){
+  const d=ICONS[key];
+  return d ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>' : '';
+}
+function toolChipHtml(t){
+  const ic=t.icon ? iconSvg(t.icon) : '<span class="mono">'+(t.short||t.name)+'</span>';
+  return '<span class="tool-chip"><span class="ic">'+ic+'</span>'+t.name+'</span>';
+}
+function initCarousel(card){
+  const track=card.querySelector(".carousel-track");
+  if(!track) return;
+  const dots=card.querySelectorAll(".carousel-dots i");
+  const step=()=>{ const c=track.querySelector(".carousel-card"); return c ? c.offsetWidth+14 : 280; };
+  const prev=card.querySelector(".carousel-btn.prev"), next=card.querySelector(".carousel-btn.next");
+  if(prev) prev.addEventListener("click",()=>track.scrollBy({left:-step(),behavior:isReduced()?"auto":"smooth"}));
+  if(next) next.addEventListener("click",()=>track.scrollBy({left:step(),behavior:isReduced()?"auto":"smooth"}));
+  track.addEventListener("scroll",()=>{
+    const idx=Math.max(0,Math.min(dots.length-1,Math.round(track.scrollLeft/step())));
+    dots.forEach((d,i)=>d.classList.toggle("on",i===idx));
+  },{passive:true});
+}
+function showIsland(isl){
+  document.querySelectorAll("#islands .island").forEach(el=>{
+    el.classList.toggle("selected", el.dataset.kind===isl.kind);
+  });
+  const card=document.getElementById("islandCard");
+  let html="<h3>"+isl.name+"</h3><p>"+isl.desc+"</p>";
+  if(isl.tools && isl.tools.length){
+    html+='<div class="tool-cloud" aria-label="常用 AI 工具与海外平台">'+isl.tools.map(toolChipHtml).join("")+'</div>';
+  }
+  if(isl.platforms && isl.platforms.length){
+    html+='<div class="platform-grid">'+isl.platforms.map(pf=>
+      '<div class="platform-card"><div class="platform-head"><span class="picon">'+iconSvg(pf.icon)+'</span><span>'+pf.name+'</span></div>'+
+      '<p><b>平台生态：</b>'+pf.eco+'</p><p><b>对标国内：</b>'+pf.analog+'</p><p><b>可迁移能力：</b>'+pf.transfer+'</p></div>'
+    ).join("")+'</div>';
+  }
+  if(isl.facts && isl.facts.length){
+    html+='<ul>'+isl.facts.map(f=>"<li>"+f+"</li>").join("")+'</ul>';
+  }
+  if(isl.story && isl.story.length){
+    html+='<div class="story">'+isl.story.map(s=>'<div class="story-step"><h4>'+s.title+'</h4><p>'+s.text+'</p></div>').join("")+'</div>';
+  }
+  if(isl.stats && isl.stats.length){
+    html+='<div class="data-card">'+isl.stats.map(x=>'<div><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join("")+'</div>';
+  }
+  const gallery=isl.gallery || isl.images;
+  if(gallery && gallery.length){
+    html+='<div class="carousel"><button class="carousel-btn prev" type="button" aria-label="上一张">‹</button><div class="carousel-track">'+
+      gallery.map(g=>'<figure class="carousel-card"><div class="shot"><img src="'+g.src+'" alt="'+(g.alt||g.caption||"")+'" loading="lazy" decoding="async"></div><figcaption>'+(g.caption||"")+'</figcaption></figure>').join("")+
+      '</div><button class="carousel-btn next" type="button" aria-label="下一张">›</button><div class="carousel-dots">'+
+      gallery.map((g,i)=>'<i'+(i===0?' class="on"':'')+'></i>').join("")+'</div></div>';
+  }
+  const links=isl.links || (isl.link ? [{href:isl.link, text:isl.linkText}] : []);
+  if(links.length){
+    html+='<p style="margin-top:14px">'+links.map(l=>'<a href="'+l.href+'" target="_blank" rel="noopener">'+l.text+' ↗</a>').join("　·　")+'</p>';
+  }
+  card.innerHTML=html;
+  initCarousel(card);
+}
+function renderPlanet(p,kind){
+  currentPlanet=p;
+  document.getElementById("detailTitle").innerHTML =
+    p.name + '<span class="en">' + p.en + '</span>';
+  document.getElementById("detailIntro").textContent = p.intro;
+  const box=document.getElementById("islands"); box.innerHTML="";
+  p.islands.forEach((isl,idx)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="island"; b.dataset.kind=isl.kind;
+    b.setAttribute("aria-label","查看"+isl.name);
+    const cv=document.createElement("canvas"); drawIsland(cv,isl.kind);
+    const sign=document.createElement("span"); sign.className="sign"; sign.textContent=isl.name;
+    const wrap=document.createElement("span"); wrap.className="float d"+(idx%6);
+    wrap.style.display="block"; wrap.appendChild(cv);
+    b.appendChild(wrap); b.appendChild(sign);
+    b.addEventListener("click",ev=>{
+      burst(ev.clientX,ev.clientY);
+      showIsland(isl);
+      try{ history.replaceState(null,"","#/"+p.id+"/"+isl.kind); }
+      catch(e){ location.hash="#/"+p.id+"/"+isl.kind; }
+    });
+    box.appendChild(b);
+  });
+  const active=p.islands.find(x=>x.kind===kind) || p.islands[0];
+  showIsland(active);
+  showOnly(detailEl);
+  revealDetail(pendingOrigin);
+  pendingOrigin=null;
+  document.getElementById("backBtn").focus();
+}
+function parseRoute(){
+  const raw=(location.hash||"#/").replace(/^#\/?/,"");
+  const parts=raw.split("/").filter(Boolean);
+  if(!parts.length) return {view:"home"};
+  if(parts[0]==="about") return {view:"about"};
+  if(parts[0]==="contact") return {view:"contact"};
+  const p=PLANETS.find(x=>x.id===parts[0]);
+  if(p) return {view:"planet", planet:p, kind:parts[1]||null};
+  return {view:"home"};
+}
+function renderRoute(){
+  navLock=false;
+  const r=parseRoute();
+  if(r.view==="home"){ currentPlanet=null; showOnly(homeEl); pendingOrigin=null; scheduleFit(); }
+  else if(r.view==="about"){ showOnly(aboutEl); }
+  else if(r.view==="contact"){ showOnly(contactEl); }
+  else if(r.view==="planet"){ renderPlanet(r.planet, r.kind); }
+}
+function revealDetail(origin){
+  detailEl.classList.remove("iris");
+  if(!origin || isReduced()) return;
+  const rect=detailEl.getBoundingClientRect();
+  const x=Math.max(0,Math.min(window.innerWidth, origin.x-rect.left));
+  const y=Math.max(0, origin.y-rect.top);
+  detailEl.style.setProperty("--ix", x+"px");
+  detailEl.style.setProperty("--iy", y+"px");
+  void detailEl.offsetWidth;
+  detailEl.classList.add("iris");
+  clearTimeout(revealDetail._t);
+  revealDetail._t=setTimeout(()=>detailEl.classList.remove("iris"),720);
+}
+function enterPlanet(p,btn,originEl){
+  if(navLock || (btn && btn.classList.contains("entering"))) return;
+  const zoomEl = btn && btn.classList.contains("planet") ? btn : null;
+  const origin = originEl || zoomEl;
+  if(!isReduced() && origin){
+    const r=origin.getBoundingClientRect();
+    pendingOrigin={x:r.left+r.width/2, y:r.top+r.height/2};
+    burst(r.left+r.width/2, r.top+r.height/2.4);
+    if(zoomEl){
+      navLock=true;
+      zoomEl.classList.add("entering","zooming");
+      setTimeout(()=>{
+        zoomEl.classList.remove("entering","zooming");
+        location.hash="#/"+p.id;
+      }, 600);
+      return;
+    }
+  }
+  location.hash="#/"+p.id;
+}
+document.getElementById("backBtn").addEventListener("click",()=>{
+  detailEl.classList.remove("iris");
+  location.hash="#/";
+});
+
+PLANETS.forEach((p,i)=>{
+  const b=document.createElement("button");
+  b.type="button"; b.className="planet "+p.cls+(p.size==="small"?" small":" large"); b.dataset.id=p.id;
+  b.style.left=p.x+"%"; b.style.top=p.y+"%"; b.style.zIndex=p.z;
+  b.setAttribute("aria-label","进入"+p.name+"星球");
+  const wrap=document.createElement("span"); wrap.className="float d"+i; wrap.style.display="block";
+  const cv=document.createElement("canvas"); drawPlanet(cv,p);
+  cv.style.width=(p.ring?Math.round(p.size*1.72):p.size)+"px"; cv.style.height="auto";
+  wrap.appendChild(cv); b.appendChild(wrap);
+  const sign=document.createElement("span"); sign.className="sign"; sign.textContent=p.name;
+  const en=document.createElement("small"); en.textContent=p.en;
+  b.appendChild(sign); b.appendChild(en);
+  b.addEventListener("click",()=>enterPlanet(p,b,b));
+  stageInner.appendChild(b);
+  planetItems.push({p,cv});
+  const nav=document.createElement("button");
+  nav.type="button"; nav.textContent=p.name+"星球";
+  nav.addEventListener("click",()=>enterPlanet(p,null,nav));
+  listNav.appendChild(nav);
+});
+scheduleFit();
+
+/* 顶部导航：能力星球 → 回到首页并定位到星球列表 */
+document.querySelectorAll(".nav-planets").forEach(a=>{
+  a.addEventListener("click",e=>{
+    e.preventDefault();
+    const scroll=()=>{
+      const target=window.matchMedia("(max-width:940px)").matches ? stage : listNav;
+      target.scrollIntoView({behavior:isReduced()?"auto":"smooth",block:"start"});
+    };
+    if(parseRoute().view!=="home"){ location.hash="#/"; setTimeout(scroll,80); }
+    else scroll();
+  });
+});
+
+window.addEventListener("hashchange", renderRoute);
+renderRoute();
+
+/* ?focus=ai/ecommerce/content 高亮对应大星球 */
+(function(){
+  const focus=new URLSearchParams(location.search).get("focus");
+  const map={ai:"ai",ecommerce:"global",content:"content"};
+  const labels={ai:"AI 产品运营",ecommerce:"跨境电商运营",content:"内容运营"};
+  if(focus && map[focus]){
+    const el=stage.querySelector('[data-id="'+map[focus]+'"]');
+    if(el) el.classList.add("focused");
+    const bar=document.getElementById("focusBar");
+    bar.textContent="你正在以「"+labels[focus]+"」视角浏览：已为你高亮最相关的星球，点击进入查看。";
+    bar.classList.remove("hidden");
+  }
+})();
+
+/* 30 秒快速了解弹层 */
+const modal=document.getElementById("quickModal");
+let lastFocus=null;
+function closeQuick(){
+  modal.classList.add("hidden");
+  if(lastFocus && lastFocus.focus) lastFocus.focus();
+}
+document.getElementById("quickBtn").addEventListener("click",()=>{
+  lastFocus=document.activeElement;
+  modal.classList.remove("hidden"); document.getElementById("quickClose").focus();
+});
+document.getElementById("quickClose").addEventListener("click",closeQuick);
+modal.addEventListener("click",e=>{ if(e.target===modal) closeQuick(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape" && !modal.classList.contains("hidden")) closeQuick(); });
+
+/* 邮箱复制 */
+(function(){
+  const btn=document.getElementById("copyEmail"), status=document.getElementById("copyStatus");
+  if(!btn) return;
+  const email="3197007378@qq.com";
+  function fallback(){
+    const ta=document.createElement("textarea");
+    ta.value=email; ta.style.position="fixed"; ta.style.opacity="0";
+    document.body.appendChild(ta); ta.select();
+    let ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+    ta.remove(); return ok;
+  }
+  btn.addEventListener("click",async ()=>{
+    let ok=false;
+    try{ await navigator.clipboard.writeText(email); ok=true; }
+    catch(e){ ok=fallback(); }
+    status.textContent=ok?"已复制邮箱":"请手动复制："+email;
+  });
+})();
+
+drawSky(); drawFarm();
+</script>
+</body>
+</html>
