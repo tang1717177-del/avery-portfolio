@@ -18,7 +18,10 @@ site/
 ├─ images/
 │  ├─ content/                内容运营作品原图（8 张，完整画面未裁剪，仅压缩为 WebP）
 │  ├─ quiz/                   《渝知多少》界面截图（4 张）
-│  └─ ielts/                  雅思学习空间截图（6 张）
+│  ├─ ielts/                  雅思学习空间截图（6 张）
+│  └─ analysis/               产品分析报告页面预览（5 张）
+├─ files/
+│  └─ product-analysis-tara-maoxiang.pdf   Tara 与猫箱产品分析报告（5 页）
 └─ README.md                  本说明
 ```
 
@@ -72,6 +75,7 @@ site/
 - 校园配送合作：5 家校外商家、约 6 个月、**约 100 单/天**（网站不写“高峰期”）。
 - 英语：**CET-6**；雅思 7.5 是目标，不是已取得成绩。
 - 《渝知多少》：220 题、6 大分类、每局 24 题、6 级称号、错题回顾、已见题记忆；链接 `https://tang1717177-del.github.io/yu-zhi-duo-shao/`；不写参与人次和未经核实的完成率数字。51LA 通过 `?quiz=start` / `?quiz=complete` 虚拟页面对比开始/完成量。
+- 产品分析岛：Tara 与猫箱产品分析报告，AI 星球里新增的独立岛屿；卡片内有 5 页预览轮播，链接到 `files/product-analysis-tara-maoxiang.pdf`。
 - 雅思学习空间：第一版已自用；听力/阅读/语法/写作仍在扩展中；口语为计时 + AI 点评，单词为闪卡 + 间隔复习。
 - 海外平台：X、Threads、Instagram、TikTok、YouTube 写平台生态/国内对标/可迁移能力；不虚构海外账号运营数据或开店经历。
 - 可迁移商业：闲鱼交易经验 + 跨境运营模拟器（https://dxtmgame.pages.dev/）；不写“没有海外电商平台开店经历”这类直白声明。
@@ -88,13 +92,14 @@ site/
 
 1. 登录 GitHub，进入 `github.com/tang1717177-del`，点 **New repository**。
 2. 仓库名建议 `avery-portfolio`，选择 **Public**，不要勾选 README，点击 **Create repository**。
-3. 在新建的空仓库页面，点 **uploading an existing file**，把 `site` 文件夹里的 `index.html`、`README.md` 和整个 `images` 文件夹一起拖进去（可以先解压 `avery-portfolio-deploy.zip` 再拖入），提交到 `main`。
+3. 在新建的空仓库页面，点 **uploading an existing file**，把 `site` 文件夹里的 `index.html`、`README.md` 和整个 `images`、`files` 文件夹一起拖进去（可以先解压 `avery-portfolio-deploy.zip` 再拖入），提交到 `main`。
 4. 进入仓库 **Settings → Pages**，Source 选 **Deploy from a branch**，Branch 选 `main`，目录选 `/ (root)`，保存。
 5. 等待 1–2 分钟，访问：
    `https://tang1717177-del.github.io/avery-portfolio/`
 6. 检查：
    - 首页显示“唐雪情 Avery”，没有旧品牌名；
-   - 内容与品牌星球里的 8 张作品原图轮播、AI 星球里的《渝知多少》4 张截图和雅思 6 张截图能显示、能左右滑动；
+   - 内容与品牌星球里的 8 张作品原图轮播、AI 星球里的《渝知多少》4 张截图、雅思 6 张截图和产品分析 5 页预览能显示、能左右滑动；
+   - AI 星球里的“产品分析岛”能打开完整产品分析报告 PDF；
    - 关于我、联系我、hash 链接（如 `#/content`）刷新后仍打开对应页面；
    - 375 / 390 / 768 / 1366 / 1440 宽度下没有横向滚动，星球主次不颠倒。
 

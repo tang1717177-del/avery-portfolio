@@ -452,6 +452,25 @@ const PLANETS = [
           {title:"测试迭代｜口语与单词模块", text:"口语没有做成纯题库，而是计时作答 + AI 按雅思标准点评；单词按到期数量安排闪卡复习（如待复习 25 个），减少无效重复。每轮只改一个影响完成率的问题，改完再自测。"},
           {title:"内容生产｜3 个月实习", text:"用 ChatGPT / Claude 辅助竞品分析、选题策划、文案优化与视觉创意整理，把 AI 用在真实品牌内容流程里。"},
           {title:"数据复盘｜51LA 开始/完成漏斗", text:"《渝知多少》把开始与完成分别上报为 ?quiz=start / ?quiz=complete 虚拟页面，在 51LA 后台对比两个页面访问量；用开始→完成漏斗定位流失，再调整单局题量与答题反馈。"}
+        ] },
+      { name:"产品分析岛", kind:"analysis",
+        desc:"亲自体验 Tara 与猫箱两款 AI 陪伴/社交产品，围绕产品定位、核心机制、问题与机会、指标体系与改进建议，输出一份 5 页图文版产品分析报告。",
+        facts:[
+          "Tara：AI 社交助手，『陪伴轮（留存）+ 连接轮（关系沉淀）』双轮结构；关注记忆隔离、反向任务流与主页画像",
+          "猫箱：字节跳动 AI 角色互动，剧情演绎 × 情感陪伴 × UGC 创作；数据画像『下载大、月活小、付费高』",
+          "问题与验证：Tara 的心智聚焦 / 日活钩子 / 真人连接信任；猫箱的独立心智 / 记忆一致性 / 合规与未成年",
+          "指标体系：北极星 = 周活跃陪伴天数；陪伴侧、连接侧、健康度三类指标",
+          "产品建议：记忆迁移产品化、创作者分层、付费锚点前置"
+        ],
+        gallery:[
+          {src:"images/analysis/analysis-1.webp", alt:"产品分析报告第 1 页：Tara 一句话判断与双轮结构", caption:"P1｜Tara：一句话判断与双轮结构"},
+          {src:"images/analysis/analysis-2.webp", alt:"产品分析报告第 2 页：Tara 机制拆解与真实体验", caption:"P2｜Tara：机制拆解与真实体验"},
+          {src:"images/analysis/analysis-3.webp", alt:"产品分析报告第 3 页：Tara 问题与指标体系", caption:"P3｜Tara：问题与指标体系"},
+          {src:"images/analysis/analysis-4.webp", alt:"产品分析报告第 4 页：猫箱机制与数据画像", caption:"P4｜猫箱：机制与数据画像"},
+          {src:"images/analysis/analysis-5.webp", alt:"产品分析报告第 5 页：猫箱问题与机会、和 Tara 的区别", caption:"P5｜猫箱：问题与机会 / 与 Tara 的区别"}
+        ],
+        links:[
+          {href:"files/product-analysis-tara-maoxiang.pdf", text:"查看完整产品分析报告（PDF，5 页）"}
         ] }
     ]},
   { id:"content", name:"内容与品牌", en:"CONTENT & BRAND", size:"large", cls:"p-content", x:76,y:24,size:205,ring:true,z:7, seed:23,
@@ -688,6 +707,9 @@ function drawIsland(canvas,kind){
   else if(kind==="ielts"){ house(ctx,40,13,"#4A6B8A"); px(ctx,62,24,10,7,"#EFE6D0"); px(ctx,63,25,8,1,"#777C9F"); px(ctx,63,27,8,1,"#A6A8C4"); crops(ctx,14,34,2,3,"#FFE9A8"); }
   else if(kind==="workflow"){ px(ctx,36,16,24,12,"rgba(168,216,234,.85)"); px(ctx,36,16,24,2,"#4E7E7A");
     for(let i=0;i<4;i++) px(ctx,38+i*6,16,1,12,"#4E7E7A"); crops(ctx,40,32,2,3,"#7FD1B9"); }
+  else if(kind==="analysis"){ px(ctx,34,15,28,13,"#EFE6D0"); px(ctx,32,13,32,3,"#5F4330");
+    px(ctx,38,24,3,3,"#777C9F"); px(ctx,43,22,3,5,"#5E8C61"); px(ctx,48,20,3,7,"#E8B45A"); px(ctx,53,17,3,10,"#4A7EA8");
+    px(ctx,37,28,2,7,"#5F4330"); px(ctx,57,28,2,7,"#5F4330"); crops(ctx,14,33,2,3,"#FFE9A8"); crops(ctx,64,33,2,3,"#C8BDD9"); }
   else if(kind==="intern"){ house(ctx,38,12,"#8A4E5E"); crops(ctx,14,33,2,4,"#E8B45A"); crops(ctx,64,33,2,3,"#C8BDD9"); }
   else if(kind==="review"){ px(ctx,38,14,20,13,"#EFE6D0"); px(ctx,36,12,24,3,"#5F4330");
     px(ctx,41,22,3,4,"#777C9F"); px(ctx,46,19,3,7,"#5E8C61"); px(ctx,51,16,3,10,"#E8B45A"); }
